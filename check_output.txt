@@ -1,0 +1,24 @@
+$ python3 -B check.py
+disk {'edges': 840, 'faces': 540, 'boundary': 60, 'A': '[0.900000000000000000 +/- 3e-23]', 'perimeter': '[60.0000000000000000 +/- 3e-21]', 'B': '[+/- 3.84e-92]', 'bending': '[+/- 1.38e-88]', 'tilt': '[6.60097414809457225 +/- 4.76e-18]', 'E0': '[-2956.13932084396995 +/- 4.10e-15]', 'E1': '[-93.4288151604129301 +/- 3.57e-17]', 'at1': '[-3049.56813600438288 +/- 3.97e-15]', 'at4_5': '[-3376.56898906582813 +/- 1.52e-15]'}
+cat {'edges': 860, 'faces': 560, 'boundary': 40, 'A': '[+/- 4.78e-47]', 'perimeter': '[69.1609603826372572 +/- 4.35e-17]', 'separation': '[9.02317023400000000 +/- 3e-21]', 'waist_count': 100, 'eta': '[0.655390944285666321 +/- 2.73e-19]', 'B': '[0.00517000115686373737 +/- 4.91e-21]', 'bending': '[20.1630045117685757 +/- 2.39e-17]', 'tilt': '[262.917484027298448 +/- 1.73e-17]', 'E0': '[-2365.68784259482947 +/- 1.96e-15]', 'E1': '[-719.226346264277568 +/- 3.53e-16]', 'at1': '[-3084.91418885910704 +/- 3.05e-16]', 'at4_5': '[-5602.20640078407853 +/- 4.65e-16]'}
+fixed pair tie: [0.9435183887792332594723 +/- 1.99e-23]
+
+$ python3 -B bounds.py
+invariant 1 degrees (3, 1, 0) positive 8 minimum 324/625
+invariant 2 degrees (6, 2, 1) positive 42 minimum 26244/390625
+invariant 3 degrees (8, 4, 4) positive 180 minimum 1714608/1220703125
+k 1 lower -77121949/25000
+k 9/2 lower -5574
+
+$ python3 -B coeff.py
+(4, 1, 0) total 10 strict 8 minimum positive 324/625
+(8, 2, 1) total 54 strict 42 minimum positive 26244/390625
+(12, 4, 4) total 325 strict 180 minimum positive 1714608/1220703125
+
+$ python3 -B audit.py
+cat E0 -2365.687842594829471951916907 independent error 1.83e-58
+cat E1 -719.2263462642775683520011939 independent error 2.22e-58
+cat 100 sign changes invariant; rejected: ['directed edge twice', 'repeated face', 'zero vector', 'ring', 'Euler characteristic', 'separation', 'bond cap']
+disk E0 -2956.139320843969945903785133 independent error 4.1e-57
+disk E1 -93.42881516041293013567282087 independent error 2.32e-59
+disk 100 sign changes invariant; rejected: ['directed edge twice', 'repeated face', 'zero vector', 'repeated lattice site', 'Euler characteristic', 'bulk normal', 'lattice edge']
